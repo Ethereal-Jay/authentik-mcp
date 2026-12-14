@@ -1,0 +1,30 @@
+[project]
+name = "authentik-mcp"
+version = "0.1.0"
+description = "MCP tools for inspecting authentik and provisioning restricted proxy applications"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=4.2.9,<5",
+    "httpx>=0.28,<1",
+    "pydantic>=2.11,<3",
+]
+
+[project.scripts]
+authentik-mcp = "authentik_mcp.server:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.12"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=1", "ruff>=0.14"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I", "B", "UP"]
